@@ -11,6 +11,8 @@ MAX_LENGTH = 120
 
 
 def write_tag(output_path: str) -> None:
+    if not LINE.strip():
+        raise ValueError("gift tag is empty")
     if len(LINE) > MAX_LENGTH:
         raise ValueError(f"gift tag is {len(LINE)} characters, limit is {MAX_LENGTH}")
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
